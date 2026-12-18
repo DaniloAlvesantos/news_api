@@ -8,36 +8,34 @@ class RSS:
         self._link = link.url
         self._description = description
         self._last_build_date = last_build_date
-        self._logo = logo.url
+        self._logo = logo.url if logo else None
         self._language = language
         self._items = items
 
-    @property.getter
+    @property
     def title(self) -> str:
         return self._title
     
-    @property.getter
-    def link(self) -> str:
+    @property
+    def link(self) -> str | None:
         return self._link
 
-    @property.getter
+    @property
     def description(self) -> str:
         return self._description
 
-    @property.getter
+    @property
     def last_build_date(self) -> str:
         return self._last_build_date
 
-    @property.getter
-    def logo(self) -> str:
+    @property
+    def logo(self) -> str | None:
         return self._logo
 
-    @property.getter
-    def language(self) -> str:
+    @property
+    def language(self) -> str | None:
         return self._language
 
-    @property.getter
+    @property
     def items(self) -> List[RSSItem]:
         return self._items
-    
-    

@@ -1,9 +1,26 @@
-from domains import UUID
+from datetime import datetime
 from typing import List
 
-class News: 
-    def __init__(self, id: UUID, headline: str, tickers: List[str], sector: str, theme: str, sentiment: str, sentimentScore: float, source: str):
-        self._id = id.uuid
+from ..domains.UUID import UUID
+
+
+class News:
+    def __init__(
+        self,
+        id: UUID,
+        headline: str,
+        tickers: List[str],
+        sector: str | None,
+        theme: str | None,
+        sentiment: str | None,
+        sentimentScore: float | None,
+        source: str,
+        urgent: bool = False,
+        url: str | None = None,
+        summary: str | None = None,
+        published_at: datetime | None = None,
+    ):
+        self._id = id.id
         self._headline = headline
         self._tickers = tickers
         self._sector = sector
@@ -11,31 +28,55 @@ class News:
         self._sentiment = sentiment
         self._sentimentScore = sentimentScore
         self._source = source
+        self._urgent = urgent
+        self._url = url
+        self._summary = summary
+        self._published_at = published_at
 
-    @property.getter
+    @property
+    def id(self) -> str | None:
+        return self._id
+
+    @property
     def headline(self) -> str:
         return self._headline
 
-    @property.getter
+    @property
     def tickers(self) -> List[str]:
         return self._tickers
 
-    @property.getter
-    def sector(self) -> str:
+    @property
+    def sector(self) -> str | None:
         return self._sector
 
-    @property.getter
-    def theme(self) -> str:
+    @property
+    def theme(self) -> str | None:
         return self._theme
 
-    @property.getter
-    def sentiment(self) -> str:
+    @property
+    def sentiment(self) -> str | None:
         return self._sentiment
 
-    @property.getter
-    def sentimentScore(self) -> float:
+    @property
+    def sentimentScore(self) -> float | None:
         return self._sentimentScore
 
-    @property.getter
+    @property
     def source(self) -> str:
         return self._source
+
+    @property
+    def urgent(self) -> bool:
+        return self._urgent
+
+    @property
+    def url(self) -> str | None:
+        return self._url
+
+    @property
+    def summary(self) -> str | None:
+        return self._summary
+
+    @property
+    def published_at(self) -> datetime | None:
+        return self._published_at

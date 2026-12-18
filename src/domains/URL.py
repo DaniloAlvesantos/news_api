@@ -12,8 +12,9 @@ URL_REGEX = re.compile(
 
 class URL:
     def __init__(self, url: str):
-        self._url = URL_REGEX.fullmatch(url.strip())
+        match = URL_REGEX.fullmatch(url.strip())
+        self._url = match.group(0) if match else None
 
-    @property.getter
-    def url(self) -> str | None: 
-        return self._url if self._url != "" else None
+    @property
+    def url(self) -> str | None:
+        return self._url

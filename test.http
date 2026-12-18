@@ -1,0 +1,28 @@
+@baseUrl = http://127.0.0.1:8000
+
+### Health Check (Postgres + Redis)
+GET {{baseUrl}}/health
+
+### Ingest a Brazilian Financial RSS Feed (NeoFeed)
+POST {{baseUrl}}/v1/feeds/ingest
+Content-Type: application/json
+
+{
+    "url": "https://neofeed.com.br/feed/",
+    "source_name": "NeoFeed"
+}
+
+### Ingest All Seeded Enabled Feeds
+POST {{baseUrl}}/v1/feeds/ingest-all
+
+### List Latest News (Page 1, limit 5)
+GET {{baseUrl}}/v1/news?limit=5
+
+### Full-Text Search (Portuguese)
+GET {{baseUrl}}/v1/news?q=mercado&limit=10
+
+### Filter by Ticker / Sector / Sentiment (ready for Phase 2 enrichment)
+GET {{baseUrl}}/v1/news?ticker=PETR4&limit=10
+
+### Next Page (replace cursor with next_cursor from previous response)
+GET {{baseUrl}}/v1/news?limit=5&cursor=REPLACE_WITH_NEXT_CURSOR
